@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北京短视频脚本 · 剪映专用</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    padding: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* 顶部标题 */
+  .header {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .header h1 { font-size: 20px; margin-bottom: 6px; }
+  .header p { font-size: 13px; opacity: 0.9; }
+
+  /* 操作说明 */
+  .guide {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .guide h2 { font-size: 15px; color: #e67e22; margin-bottom: 10px; }
+  .guide ol { padding-left: 18px; }
+  .guide li { font-size: 14px; line-height: 2; color: #555; }
+  .guide .tip {
+    margin-top: 10px;
+    background: #fff3cd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #856404;
+  }
+
+  /* 集数卡片 */
+  .episode {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .ep-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ep-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+  }
+  .ep-info { flex: 1; }
+  .ep-title { font-size: 15px; font-weight: bold; color: #222; }
+  .ep-meta { font-size: 12px; color: #999; margin-top: 2px; }
+  .ep-arrow { font-size: 18px; color: #ccc; transition: transform 0.3s; }
+  .ep-arrow.open { transform: rotate(90deg); }
+
+  .ep-body { display: none; padding: 0 16px 16px; }
+  .ep-body.open { display: block; }
+
+  /* 话题标签 */
+  .tags { margin-bottom: 10px; }
+  .tag {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #666;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin: 3px 3px 3px 0;
+  }
+
+  /* 脚本文本框 */
+  .script-box {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  /* 复制按钮 */
+  .copy-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied {
+    background: #27ae60 !important;
+  }
+
+  /* 标题输入区 */
+  .title-area {
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .title-area .label { font-size: 12px; color: #999; margin-bottom: 6px; }
+  .title-text { font-size: 14px; color: #333; font-weight: 500; }
+  .copy-title-btn {
+    margin-top: 8px;
+    padding: 7px 14px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 颜色 */
+  .c1 { background: #e74c3c; }
+  .c2 { background: #e67e22; }
+  .c3 { background: #27ae60; }
+  .c4 { background: #2980b9; }
+  .c5 { background: #8e44ad; }
+
+  /* 底部说明 */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #bbb;
+    padding: 20px 0 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎬 北京短视频脚本</h1>
+  <p>剪映「文字成片」专用 · 5集系列</p>
+</div>
+
+<!-- 操作说明 -->
+<div class="guide">
+  <h2>📋 怎么用（3步搞定）</h2>
+  <ol>
+    <li>点击下方某一集，展开脚本</li>
+    <li>点「复制脚本」大按钮</li>
+    <li>打开剪映 → 首页 → <strong>文字成片</strong> → 粘贴 → 生成视频</li>
+  </ol>
+  <div class="tip">⚠️ 脚本里已经去掉了画面提示，直接粘贴就行，不用改任何东西。</div>
+</div>
+
+<!-- 第1集 -->
+<div class="episode">
+  <div class="ep-header" onclick="toggleEp(this)">
+    <div class="ep-num c1">1</div>
+    <div class="ep-info">
+      <div class="ep-title">天安门 · 广场才70岁</div>
+      <div class="ep-meta">约1分30秒 · 天安门广场</div>
+    </div>
+    <div class="ep-arrow">›</div>
+  </div>
+  <div class="ep-body">
+    <div class="title-area">
+      <div class="label">推荐抖音标题（点击复制）</div>
+      <div class="title-text">天安门广场其实才70年历史？带娃科普，被孩子一句话问哑了</div>
+      <button class="copy-title-btn" onclick="copyTitle(this)">复制标题</button>
+    </div>
+    <div class="tags">
+      <span class="tag">#北京旅游</span>
+      <span class="tag">#天安门</span>
+      <span class="tag">#历史冷知识</span>
+      <span class="tag">#带娃游北京</span>
+    </div>
+    <div class="script-box" id="script1">你以为天安门是六百年前就这样的？错！
+
+天安门城楼确实建于1420年，明朝永乐年间，那时候叫"承天门"，意思是"承天启运"。
+
+但你现在看到的这个超大广场——毛主席纪念堂、人民英雄纪念碑、大片铺装地面，全都是1949年之后才建的。
+
+明朝清朝的时候，广场这块儿是皇城，普通老百姓根本进不来。
+
+整个广场面积44万平方米，可以同时站100万人。
+
+我跟孩子说：你知道吗，这里曾经是皇帝才能走的路。
+
+他点点头，想了一秒，问我：坐几号地铁到这儿？
+
+……是1号线。一号线。</div>
+    <button class="copy-btn c1" onclick="copyScript('script1', this)">复制脚本 · 粘贴进剪映</button>
+  </div>
+</div>
+
+<!-- 第2集 -->
+<div class="episode">
+  <div class="ep-header" onclick="toggleEp(this)">
+    <div class="ep-num c2">2</div>
+    <div class="ep-info">
+      <div class="ep-title">故宫 · 9999间房少一间</div>
+      <div class="ep-meta">约1分30秒 · 故宫</div>
+    </div>
+    <div class="ep-arrow">›</div>
+  </div>
+  <div class="ep-body">
+    <div class="title-area">
+      <div class="label">推荐抖音标题（点击复制）</div>
+      <div class="title-text">故宫到底有多少间房？皇帝住了600年，我去数了一下</div>
+      <button class="copy-title-btn" onclick="copyTitle(this)">复制标题</button>
+    </div>
+    <div class="tags">
+      <span class="tag">#北京旅游</span>
+      <span class="tag">#故宫</span>
+      <span class="tag">#历史冷知识</span>
+      <span class="tag">#带娃游故宫</span>
+    </div>
+    <div class="script-box" id="script2">故宫到底有多少间房？
+
+你可能听过"九千九百九十九间半"这个说法。
+
+意思是，天宫有一万间房，皇帝不敢跟老天爷比，所以少建半间，留着谦虚用。
+
+听起来很有道理，但实际测量的结果是——8707间。
+
+这个数字是1973年专家实地数出来的，比传说少了一千多间，但仍然是世界上最大的宫殿建筑群。
+
+里面住过24位皇帝，最长的乾隆住了整整60年。
+
+我跟孩子讲：这里住过好多好多皇帝，很厉害的人。
+
+他问：那皇帝上班坐地铁吗？
+
+……不坐，他们坐轿子，但地铁5号线有天坛东门站。</div>
+    <button class="copy-btn c2" onclick="copyScript('script2', this)">复制脚本 · 粘贴进剪映</button>
+  </div>
+</div>
+
+<!-- 第3集 -->
+<div class="episode">
+  <div class="ep-header" onclick="toggleEp(this)">
+    <div class="ep-num c3">3</div>
+    <div class="ep-info">
+      <div class="ep-title">天坛 · 天然音响喊要冰淇淋</div>
+      <div class="ep-meta">约1分30秒 · 天坛</div>
+    </div>
+    <div class="ep-arrow">›</div>
+  </div>
+  <div class="ep-body">
+    <div class="title-area">
+      <div class="label">推荐抖音标题（点击复制）</div>
+      <div class="title-text">天坛回音壁是真的！古代皇帝用它干什么？答案让我笑了</div>
+      <button class="copy-title-btn" onclick="copyTitle(this)">复制标题</button>
+    </div>
+    <div class="tags">
+      <span class="tag">#北京旅游</span>
+      <span class="tag">#天坛</span>
+      <span class="tag">#历史冷知识</span>
+      <span class="tag">#带娃科普</span>
+    </div>
+    <div class="script-box" id="script3">天坛有个地方叫回音壁，是真的会回音。
+
+圆形围墙，直径65米，你在墙边说话，声音会沿着墙壁传到几十米外。
+
+明朝建筑师设计这个，不是为了好玩，是为了皇帝祭天时，让现场声音更威严。
+
+还有祈年殿门口那块圆心石，你站上去说话，能听到明显的混响，古代叫"天心石"。
+
+整个天坛的建筑，全部用到了"9"这个数字。
+
+圜丘坛第一层9块石板，第二层18块，第三层27块……全是9的倍数，因为9在古代是最大的阳数，代表天。
+
+我们站在回音壁边上，我让孩子试试，他贴着墙喊了一声：
+
+"我要吃冰淇淋——"
+
+……回声传了过去，对面的陌生人都笑了。</div>
+    <button class="copy-btn c3" onclick="copyScript('script3', this)">复制脚本 · 粘贴进剪映</button>
+  </div>
+</div>
+
+<!-- 第4集 -->
+<div class="episode">
+  <div class="ep-header" onclick="toggleEp(this)">
+    <div class="ep-num c4">4</div>
+    <div class="ep-info">
+      <div class="ep-title">颐和园 · 乾隆花了两年税收</div>
+      <div class="ep-meta">约1分30秒 · 颐和园</div>
+    </div>
+    <div class="ep-arrow">›</div>
+  </div>
+  <div class="ep-body">
+    <div class="title-area">
+      <div class="label">推荐抖音标题（点击复制）</div>
+      <div class="title-text">颐和园是怎么来的？乾隆为了修它，花了多少钱？</div>
+      <button class="copy-title-btn" onclick="copyTitle(this)">复制标题</button>
+    </div>
+    <div class="tags">
+      <span class="tag">#北京旅游</span>
+      <span class="tag">#颐和园</span>
+      <span class="tag">#历史冷知识</span>
+      <span class="tag">#带娃游颐和园</span>
+    </div>
+    <div class="script-box" id="script4">颐和园不是慈禧太后建的，是乾隆。
+
+1750年，乾隆为了给他妈过60大寿，决定在这里建一座皇家园林，起名"清漪园"。
+
+这一建，花了两年全国的财政税收。
+
+后来被英法联军烧了，慈禧太后又挪用了海军经费重建，改名"颐和园"。
+
+里面有条长廊，728米长，两侧画了14000幅彩画，画的都是中国神话故事。
+
+还有一艘石舫，停在水里动不了，慈禧用它喝下午茶，船身是石头，但甲板是木头刷了白漆，假装大理石。
+
+我们走完728米长廊，孩子气喘吁吁地说：爸爸这条路好长。
+
+我说：比地铁一站路还短。
+
+他立刻来了精神：那不算长。</div>
+    <button class="copy-btn c4" onclick="copyScript('script4', this)">复制脚本 · 粘贴进剪映</button>
+  </div>
+</div>
+
+<!-- 番外 -->
+<div class="episode">
+  <div class="ep-header" onclick="toggleEp(this)">
+    <div class="ep-num c5">外</div>
+    <div class="ep-info">
+      <div class="ep-title">番外 · 地铁站名藏着600年历史</div>
+      <div class="ep-meta">约1分30秒 · 北京地铁</div>
+    </div>
+    <div class="ep-arrow">›</div>
+  </div>
+  <div class="ep-body">
+    <div class="title-area">
+      <div class="label">推荐抖音标题（点击复制）</div>
+      <div class="title-text">北京地铁站名里，藏着整个明朝的历史</div>
+      <button class="copy-title-btn" onclick="copyTitle(this)">复制标题</button>
+    </div>
+    <div class="tags">
+      <span class="tag">#北京地铁</span>
+      <span class="tag">#北京旅游</span>
+      <span class="tag">#历史冷知识</span>
+      <span class="tag">#带娃旅游</span>
+    </div>
+    <div class="script-box" id="script5">我儿子对北京地铁的热情，超过了所有景点。
+
+每到一站，他都要把站名念出来，然后问我：下一站叫什么？
+
+但我后来发现，他背的这些站名，其实是北京六百年历史的索引。
+
+朝阳门——明朝内城东门，走粮食的。
+
+阜成门——走煤的，西山的煤进城就走这个门。
+
+德胜门——出征打仗走这个门，取"德胜"二字，希望得胜归来。
+
+安定门——回来走这个门，打了胜仗"安定"班师。
+
+这些城门大部分在五六十年代被拆掉了，只留下站名，在地铁里流传至今。
+
+我问孩子：你知道这些站名是什么意思吗？
+
+他说：知道，是地铁报站。
+
+……嗯。也对。</div>
+    <button class="copy-btn c5" onclick="copyScript('script5', this)">复制脚本 · 粘贴进剪映</button>
+  </div>
+</div>
+
+<!-- 发布节奏 -->
+<div class="guide" style="margin-top:4px;">
+  <h2>📅 建议发布节奏</h2>
+  <ol>
+    <li>出发前1天 → 第1集（天安门预热）</li>
+    <li>游玩第1天晚上 → 第2集（故宫）</li>
+    <li>游玩第2天晚上 → 第3集（天坛）</li>
+    <li>游玩第3天晚上 → 第4集（颐和园）</li>
+    <li>回程/最后一天 → 番外（地铁）</li>
+  </ol>
+  <div class="tip">💡 连发5天形成系列，算法会推流，比单发效果好很多。</div>
+</div>
+
+<div class="footer">北京亲子游 · 2026 · 剪映文字成片专用</div>
+
+<script>
+function toggleEp(header) {
+  const arrow = header.querySelector('.ep-arrow');
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  // 关闭所有
+  document.querySelectorAll('.ep-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.ep-arrow').forEach(a => a.classList.remove('open'));
+  // 切换当前
+  if (!isOpen) {
+    body.classList.add('open');
+    arrow.classList.add('open');
+  }
+}
+
+function copyScript(id, btn) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ 已复制！去剪映粘贴吧';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制脚本 · 粘贴进剪映';
+      btn.classList.remove('copied');
+    }, 3000);
+  }).catch(() => {
+    // 降级方案
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ 已复制！去剪映粘贴吧';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制脚本 · 粘贴进剪映';
+      btn.classList.remove('copied');
+    }, 3000);
+  });
+}
+
+function copyTitle(btn) {
+  const text = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => { btn.textContent = '复制标题'; }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✅ 已复制';
+    setTimeout(() => { btn.textContent = '复制标题'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
