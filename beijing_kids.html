@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小小站长的北京任务书</title>
+<style>
+/* ===== 打印优化 ===== */
+@media print {
+  .no-print { display:none !important; }
+  .page-break { page-break-after: always; }
+  body { background: white !important; padding: 0 !important; }
+  .print-page { box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; }
+
+  /* 封面已是黑白设计，打印无需特殊处理 */
+  .cover { box-shadow: none !important; }
+  .cover-rule { background: #f5f5f5 !important; }
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+  background: #f0f4ff;
+  padding: 20px;
+}
+
+.print-page {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+/* ===== 封面页（打印机友好版，无背景色依赖） ===== */
+.cover {
+  background: white;
+  color: #1a1a1a;
+  padding: 36px 30px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 5px double #1a1a1a;
+  margin: 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+/* 四角装饰 */
+.cover::before {
+  content: '✦';
+  position: absolute;
+  top: 10px; left: 14px;
+  font-size: 20px;
+  color: #1a1a1a;
+}
+.cover::after {
+  content: '✦';
+  position: absolute;
+  bottom: 10px; right: 14px;
+  font-size: 20px;
+  color: #1a1a1a;
+}
+
+.cover-badge {
+  background: white;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 5px 18px;
+  border-radius: 20px;
+  border: 2px solid #1a1a1a;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+.cover-train {
+  font-size: 90px;
+  margin-bottom: 12px;
+  line-height: 1;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.cover-title {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  border-top: 3px solid #1a1a1a;
+  border-bottom: 3px solid #1a1a1a;
+  padding: 8px 16px;
+}
+.cover-sub {
+  font-size: 15px;
+  color: #444;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+  margin-top: 10px;
+}
+.cover-name-box {
+  background: white;
+  border: 2px dashed #555;
+  border-radius: 12px;
+  padding: 14px 32px;
+  margin-bottom: 20px;
+}
+.cover-name-label { font-size: 13px; color: #555; letter-spacing: 2px; margin-bottom: 8px; }
+.cover-name-line {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #1a1a1a;
+  border-bottom: 2px solid #1a1a1a;
+  min-width: 200px;
+  padding-bottom: 4px;
+}
+.cover-stars {
+  font-size: 24px;
+  letter-spacing: 6px;
+  margin-top: 12px;
+  color: #1a1a1a;
+}
+.cover-rule {
+  background: #f5f5f5;
+  border-radius: 10px;
+  border: 1.5px solid #999;
+  padding: 14px 20px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #2c2c2c;
+  line-height: 2.1;
+  max-width: 360px;
+  text-align: left;
+}
+.cover-rule strong { color: #1a1a1a; font-size: 14px; }
+
+/* ===== 介绍页 ===== */
+.intro-section {
+  background: #fffde7;
+  border-bottom: 3px dashed #ffd600;
+  padding: 32px 30px;
+}
+.intro-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #e65100;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.intro-box {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-left: 5px solid #ff9800;
+}
+.intro-box p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: #4a3728;
+}
+.intro-box strong { color: #e65100; font-size: 17px; }
+
+.metro-line-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.metro-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 18px; color: white;
+  flex-shrink: 0;
+}
+.metro-circle.c1 { background: #c62828; }
+.metro-circle.c2 { background: #2e7d32; }
+.metro-circle.c4 { background: #283593; }
+.metro-circle.c5 { background: #6a1b9a; }
+.metro-info-name { font-size: 15px; font-weight: 700; color: #2c1810; }
+.metro-info-desc { font-size: 12px; color: #8a6050; margin-top: 2px; }
+
+/* ===== 任务页通用 ===== */
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+.day-color-bar {
+  width: 10px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+.day-header-content {
+  flex: 1;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.day-num {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.15;
+  font-family: 'Arial Black', sans-serif;
+}
+.day-title-block {}
+.day-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.day-title { font-size: 22px; font-weight: 900; letter-spacing: 2px; margin-bottom: 4px; }
+.day-sub { font-size: 13px; opacity: 0.7; letter-spacing: 1px; }
+
+/* Day colors */
+.day1 .day-color-bar { background: #e53935; }
+.day1 .day-header-content { background: linear-gradient(135deg, #ffebee, #fff3e0); color: #b71c1c; }
+.day1 .day-badge { background: #e53935; color: white; }
+
+.day2 .day-color-bar { background: #e53935; }
+.day2 .day-header-content { background: linear-gradient(135deg, #ffebee, #fce4ec); color: #880e4f; }
+.day2 .day-badge { background: #ad1457; color: white; }
+
+.day3 .day-color-bar { background: #6a1b9a; }
+.day3 .day-header-content { background: linear-gradient(135deg, #f3e5f5, #ede7f6); color: #4a148c; }
+.day3 .day-badge { background: #6a1b9a; color: white; }
+
+.day4 .day-color-bar { background: #283593; }
+.day4 .day-header-content { background: linear-gradient(135deg, #e8eaf6, #e3f2fd); color: #1a237e; }
+.day4 .day-badge { background: #283593; color: white; }
+
+/* ===== 路线指示条 ===== */
+.route-bar {
+  background: #263238;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.route-station {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.station-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: white;
+  flex-shrink: 0;
+}
+.station-name { font-size: 12px; color: #eceff1; white-space: nowrap; }
+.route-arrow { color: #78909c; font-size: 14px; }
+
+/* ===== 任务卡片 ===== */
+.tasks-area { padding: 20px 24px 28px; }
+.tasks-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #8a7060;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tasks-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #d4b870, transparent);
+}
+
+.task-card {
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.task-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.task-icon { font-size: 32px; flex-shrink: 0; }
+.task-location { font-size: 14px; font-weight: 700; }
+.task-location-sub { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+.task-stamp-box {
+  margin-left: auto;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+
+.task-card-body {
+  background: white;
+  padding: 16px 18px;
+}
+.task-mission-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ff6f00;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.task-mission-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c1810;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.task-mission-text .highlight {
+  background: #fff9c4;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.task-hint {
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #6a5040;
+  line-height: 1.9;
+}
+.task-hint strong { color: #e65100; }
+
+.task-answer-box {
+  margin-top: 10px;
+  border: 2px dashed #e0e0e0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-answer-label { font-size: 12px; color: #9e9e9e; flex-shrink: 0; }
+.task-answer-line {
+  flex: 1;
+  border-bottom: 1px solid #e0e0e0;
+  min-height: 24px;
+}
+
+/* 颜色主题 */
+.theme-red .task-card-header { background: linear-gradient(135deg, #e53935, #c62828); color: white; }
+.theme-orange .task-card-header { background: linear-gradient(135deg, #fb8c00, #e65100); color: white; }
+.theme-purple .task-card-header { background: linear-gradient(135deg, #8e24aa, #6a1b9a); color: white; }
+.theme-blue .task-card-header { background: linear-gradient(135deg, #1e88e5, #1565c0); color: white; }
+.theme-green .task-card-header { background: linear-gradient(135deg, #43a047, #2e7d32); color: white; }
+.theme-teal .task-card-header { background: linear-gradient(135deg, #00897b, #00695c); color: white; }
+.theme-indigo .task-card-header { background: linear-gradient(135deg, #3949ab, #283593); color: white; }
+.theme-pink .task-card-header { background: linear-gradient(135deg, #e91e63, #ad1457); color: white; }
+
+/* ===== 大人卡片 ===== */
+.adult-card {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  color: white;
+}
+.adult-card-label {
+  font-size: 10px;
+  color: #90caf9;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.adult-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd600;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.adult-card-body {
+  font-size: 13px;
+  color: #bbdefb;
+  line-height: 2;
+}
+.adult-card-body strong { color: white; }
+
+/* ===== 集章页 ===== */
+.stamps-page {
+  background: linear-gradient(145deg, #fffde7, #fff8e1);
+  padding: 30px;
+}
+.stamps-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #e65100;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.stamps-sub {
+  text-align: center;
+  font-size: 13px;
+  color: #8a6050;
+  margin-bottom: 28px;
+}
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stamp-slot {
+  aspect-ratio: 1;
+  border: 3px dashed #ffc107;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  text-align: center;
+}
+.stamp-slot .stamp-emoji { font-size: 28px; margin-bottom: 4px; }
+.stamp-slot .stamp-label { font-size: 10px; color: #9e8060; line-height: 1.4; }
+
+.final-message {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  border: 2px solid #ffd600;
+}
+.final-message .big-emoji { font-size: 52px; margin-bottom: 10px; }
+.final-message p { font-size: 14px; color: #5a3520; line-height: 2.2; }
+.final-message strong { color: #e65100; font-size: 16px; }
+
+/* ===== 大人导读页 ===== */
+.adult-page {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  color: white;
+  padding: 32px 28px;
+}
+.adult-page-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffd600;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+.adult-page-sub {
+  font-size: 12px;
+  color: #5c6bc0;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.adult-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7986cb;
+  letter-spacing: 3px;
+  margin: 20px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2d3a6e;
+}
+
+/* ===== 分隔线 ===== */
+.section-divider {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffd600 0px, #ffd600 20px,
+    #1a237e 20px, #1a237e 40px
+  );
+}
+
+/* ===== 打印按钮 ===== */
+.print-btn {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(26,35,126,0.4);
+  letter-spacing: 2px;
+  z-index: 100;
+}
+.print-btn:hover { background: #283593; }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ 打印任务书</button>
+
+<!-- ==================== 封面 ==================== -->
+<div class="print-page">
+<div class="cover">
+  <div class="cover-badge">🚇 小小站长专属证件</div>
+  <div class="cover-train">🚄</div>
+  <div class="cover-title">北京任务书</div>
+  <div class="cover-sub">地铁探险 · 4天全记录</div>
+
+  <div class="cover-name-box">
+    <div class="cover-name-label">本任务书属于</div>
+    <div class="cover-name-line">　　　　　　</div>
+    <div style="font-size:12px;color:#666;margin-top:6px;letter-spacing:1px;">在这里写上你的名字 ✏️</div>
+  </div>
+
+  <div class="cover-rule">
+    <strong>🎯 任务说明：</strong><br>
+    你是这次北京之行的<strong>小小站长</strong>！<br>
+    每到一个地方，完成一个任务<br>
+    完成就在圆圈里画 ⭐ 或盖章<br>
+    集齐所有印章，你就是<strong>北京地铁大侦探</strong>！
+  </div>
+
+  <div class="cover-stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</div>
+
+<!-- 地铁介绍 -->
+<div class="intro-section">
+  <div class="intro-title">🗺️ 我们要坐哪几条地铁？</div>
+  <div class="metro-line-intro">
+    <div class="metro-circle c1">1</div>
+    <div>
+      <div class="metro-info-name">地铁1号线（红色）</div>
+      <div class="metro-info-desc">穿过天安门广场正下方！经过故宫！</div>
+    </div>
+  </div>
+  <div class="metro-line-intro">
+    <div class="metro-circle c2">2</div>
+    <div>
+      <div class="metro-info-name">地铁2号线（绿色）</div>
+      <div class="metro-info-desc">绕着老城墙转一圈，像一个大环！</div>
+    </div>
+  </div>
+  <div class="metro-line-intro">
+    <div class="metro-circle c5">5</div>
+    <div>
+      <div class="metro-info-name">地铁5号线（紫色）</div>
+      <div class="metro-info-desc">一直往南，到天坛去祭天！</div>
+    </div>
+  </div>
+  <div class="metro-line-intro">
+    <div class="metro-circle c4">4</div>
+    <div>
+      <div class="metro-info-name">地铁4号线（蓝色）</div>
+      <div class="metro-info-desc">去颐和园！皇帝的大花园！</div>
+    </div>
+  </div>
+  <div class="intro-box" style="margin-top:16px">
+    <p>每次坐地铁，你都要完成一个<strong>站长任务</strong>：<br>
+    👂 听报站——站名是什么？<br>
+    🔢 数一数——坐了几站？<br>
+    🎨 记颜色——这条线的颜色是什么？</p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== 第1天 ==================== -->
+<div class="print-page page-break">
+<div class="day-header day1">
+  <div class="day-color-bar"></div>
+  <div class="day-header-content">
+    <div class="day-num">1</div>
+    <div class="day-title-block">
+      <div class="day-badge">🚄 DAY 1</div>
+      <div class="day-title">到达北京！</div>
+      <div class="day-sub">坐火车/飞机 → 入住酒店 → 天安门广场</div>
+    </div>
+  </div>
+</div>
+
+<div class="route-bar">
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">始</div>
+    <div class="station-name">北京站/北京南站</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">1</div>
+    <div class="station-name">地铁1号线</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">🏛</div>
+    <div class="station-name">天安门东站</div>
+  </div>
+</div>
+
+<div class="tasks-area">
+  <div class="tasks-title">🎯 今天的任务</div>
+
+  <!-- 任务1 -->
+  <div class="task-card">
+    <div class="task-card-header theme-red">
+      <div class="task-icon">🚄</div>
+      <div>
+        <div class="task-location">火车上 / 到站后</div>
+        <div class="task-location-sub">任务一：报站侦探</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        北京有好多个火车站！<br>
+        我们到的是哪一个？<br>
+        <span class="highlight">北京站 / 北京南站 / 北京西站</span><br>
+        在地图上找到它！
+      </div>
+      <div class="task-hint">
+        💡 小提示：<strong>北京南站</strong>是高铁站，很大很现代！<br>
+        <strong>北京站</strong>很老，已经有60多年了！<br>
+        你们到的是哪一个？
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我们到的是：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务2 -->
+  <div class="task-card">
+    <div class="task-card-header theme-orange">
+      <div class="task-icon">🚇</div>
+      <div>
+        <div class="task-location">地铁1号线</div>
+        <div class="task-location-sub">任务二：数站高手</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        坐上地铁1号线，<br>
+        从上车到<span class="highlight">天安门东站</span>，<br>
+        一共经过了几个站？
+      </div>
+      <div class="task-hint">
+        💡 方法：每听到一次"下一站……"就伸出一根手指！<br>
+        看谁数得最准！
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">一共：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">站</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务3 -->
+  <div class="task-card">
+    <div class="task-card-header theme-red" style="background:linear-gradient(135deg,#c62828,#b71c1c)">
+      <div class="task-icon">🏛️</div>
+      <div>
+        <div class="task-location">天安门广场</div>
+        <div class="task-location-sub">任务三：大广场探索</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        天安门广场是中国<span class="highlight">最大的广场</span>！<br>
+        站在广场中间，<br>
+        用手指向北、南、东、西，<br>
+        看看四个方向各有什么？
+      </div>
+      <div class="task-hint">
+        💡 提示：<br>
+        <strong>北边</strong>：有个大门，上面有画像<br>
+        <strong>南边</strong>：正阳门城楼（很高很大！）<br>
+        <strong>东边/西边</strong>：大楼
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">北边看到：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大人卡片 -->
+  <div class="adult-card">
+    <div class="adult-card-label">📖 大人专区 · 历史彩蛋</div>
+    <div class="adult-card-title">天安门广场的设计密码</div>
+    <div class="adult-card-body">
+      广场正中的<strong>纪念碑</strong>高37.94米，是中国最高的纪念碑，基座上的8幅浮雕刻了从1840到1949年的历史。广场南端的<strong>正阳门</strong>建于明永乐年间（1419年），是喜仁龙1924年考察时记录的"最宏伟的城门"——他的书里说正阳门有双重城楼，是9个城门里唯一有瓮城和箭楼完整保存的一座。
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== 第2天 ==================== -->
+<div class="print-page page-break">
+<div class="day-header day2">
+  <div class="day-color-bar"></div>
+  <div class="day-header-content">
+    <div class="day-num">2</div>
+    <div class="day-title-block">
+      <div class="day-badge">🏰 DAY 2</div>
+      <div class="day-title">故宫大冒险</div>
+      <div class="day-sub">地铁1号线 → 天安门西站 → 故宫</div>
+    </div>
+  </div>
+</div>
+
+<div class="route-bar">
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">1</div>
+    <div class="station-name">地铁1号线</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">🏰</div>
+    <div class="station-name">天安门西站下车</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#880e4f">🚶</div>
+    <div class="station-name">步行进故宫</div>
+  </div>
+</div>
+
+<div class="tasks-area">
+  <div class="tasks-title">🎯 今天的任务（故宫有9999间房！）</div>
+
+  <!-- 任务1 -->
+  <div class="task-card">
+    <div class="task-card-header theme-pink">
+      <div class="task-icon">🚪</div>
+      <div>
+        <div class="task-location">午门（故宫大门）</div>
+        <div class="task-location-sub">任务一：数门洞</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        进故宫的大门叫<span class="highlight">午门</span>，<br>
+        你能看到几个门洞？<br>
+        数一数！（答案是5个）
+      </div>
+      <div class="task-hint">
+        💡 秘密：中间那个大门洞，<strong>只有皇帝才能走！</strong><br>
+        考考爸爸妈妈：皇帝走哪个门？
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我数到：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">个门洞</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务2 -->
+  <div class="task-card">
+    <div class="task-card-header theme-orange">
+      <div class="task-icon">🦁</div>
+      <div>
+        <div class="task-location">太和门前的金水桥</div>
+        <div class="task-location-sub">任务二：找狮子</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        太和门两边有<span class="highlight">大铜狮子</span>！<br>
+        左边的狮子脚踩一个球，<br>
+        右边的狮子脚踩一只小狮子，<br>
+        你能找到它们吗？
+      </div>
+      <div class="task-hint">
+        💡 秘密：<strong>左边</strong>（东边）是公狮子，踩球；<br>
+        <strong>右边</strong>（西边）是母狮子，踩小狮子。<br>
+        摸一摸狮子的脚，铜的感觉是什么？
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">铜的感觉：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务3 -->
+  <div class="task-card">
+    <div class="task-card-header theme-red">
+      <div class="task-icon">🏛️</div>
+      <div>
+        <div class="task-location">太和殿（最大的宫殿）</div>
+        <div class="task-location-sub">任务三：数台阶</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        太和殿站在<span class="highlight">三层大台阶</span>上，<br>
+        台阶一共多少级？<br>
+        （提示：是奇数！）
+      </div>
+      <div class="task-hint">
+        💡 秘密：古代认为<strong>奇数是阳数</strong>，皇帝是太阳，<br>
+        所以皇帝的台阶必须是奇数！<br>
+        偶数是阴数，给老百姓用的。
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我数到：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">级</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务4 -->
+  <div class="task-card">
+    <div class="task-card-header theme-purple">
+      <div class="task-icon">🐉</div>
+      <div>
+        <div class="task-location">故宫屋顶上</div>
+        <div class="task-location-sub">任务四：找小动物</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        抬头看屋顶的角！<br>
+        有一排<span class="highlight">小动物站在上面</span>，<br>
+        数一数太和殿屋顶角上有几只？
+      </div>
+      <div class="task-hint">
+        💡 秘密：越重要的殿，小动物<strong>越多</strong>！<br>
+        太和殿是故宫里最重要的，<br>
+        所以它有<strong>10只</strong>——是整个故宫最多的！<br>
+        普通房子只有1只。
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我数到：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">只小动物</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大人卡片 -->
+  <div class="adult-card">
+    <div class="adult-card-label">📖 大人专区 · 历史彩蛋</div>
+    <div class="adult-card-title">武英殿——故宫里的出版社</div>
+    <div class="adult-card-body">
+      故宫西路有一座<strong>武英殿</strong>，现在大多数游客不知道它。祝勇在《故宫的隐秘角落》里写：这里是清代皇家刻书的地方，从康熙到乾隆，中国最精美的典籍在此刊刻——《二十四史》《全唐诗》《四库全书》都从这里诞生。殿前有一条小河，叫断虹桥，桥上的石狮子每一只表情都不同。今天如果走到故宫西区，值得专门绕过去看看。
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== 第3天 ==================== -->
+<div class="print-page page-break">
+<div class="day-header day3">
+  <div class="day-color-bar"></div>
+  <div class="day-header-content">
+    <div class="day-num">3</div>
+    <div class="day-title-block">
+      <div class="day-badge">🛕 DAY 3</div>
+      <div class="day-title">天坛祭天之谜</div>
+      <div class="day-sub">地铁5号线（紫色线） → 天坛东门站</div>
+    </div>
+  </div>
+</div>
+
+<div class="route-bar">
+  <div class="route-station">
+    <div class="station-dot" style="background:#6a1b9a">5</div>
+    <div class="station-name">地铁5号线（紫色）</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#6a1b9a">🛕</div>
+    <div class="station-name">天坛东门站</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#2e7d32">🚶</div>
+    <div class="station-name">前门大街（晚上）</div>
+  </div>
+</div>
+
+<div class="tasks-area">
+  <div class="tasks-title">🎯 今天的任务（皇帝来这里和上天说话！）</div>
+
+  <!-- 任务1 -->
+  <div class="task-card">
+    <div class="task-card-header theme-purple">
+      <div class="task-icon">🚇</div>
+      <div>
+        <div class="task-location">地铁5号线上</div>
+        <div class="task-location-sub">任务一：站名侦探</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        5号线是<span class="highlight">紫色</span>的！<br>
+        在地铁里，听广播报站，<br>
+        找出一个带"门"字的站名！
+      </div>
+      <div class="task-hint">
+        💡 提示：北京地铁很多站都有"门"字，<br>
+        因为古代北京城有很多城门！<br>
+        比如：崇文门、东直门……<br>
+        你能听到哪个？
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我听到：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">门</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务2 -->
+  <div class="task-card">
+    <div class="task-card-header theme-teal">
+      <div class="task-icon">🔊</div>
+      <div>
+        <div class="task-location">天坛回音壁</div>
+        <div class="task-location-sub">任务二：神秘的声音</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        回音壁是一面<span class="highlight">圆形的墙</span>！<br>
+        让爸爸站在墙的一边，<br>
+        你和妈妈站在墙的另一边，<br>
+        对着墙说悄悄话——爸爸能听到吗？
+      </div>
+      <div class="task-hint">
+        💡 秘密：圆形的墙会让声音沿着墙<strong>传过去</strong>！<br>
+        就像在墙上"跑步"一样！<br>
+        这叫做"声波反射"，古代工匠不知道这个原理，<br>
+        但他们造出来了！
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">听到了吗：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务3 -->
+  <div class="task-card">
+    <div class="task-card-header theme-purple" style="background:linear-gradient(135deg,#7b1fa2,#4a148c)">
+      <div class="task-icon">🔢</div>
+      <div>
+        <div class="task-location">圜丘坛</div>
+        <div class="task-location-sub">任务三：9的秘密</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        圜丘坛最中间有一块圆石！<br>
+        站上去说话，<span class="highlight">声音听起来不一样</span>！<br>
+        自己站上去试试，感受一下！
+      </div>
+      <div class="task-hint">
+        💡 神奇：站在那块石头上说话，<br>
+        声音会被周围的石板<strong>反射回来</strong>，<br>
+        听起来声音更大、更浑厚！<br>
+        皇帝在这里和上天说话，<br>
+        他觉得上天能听到……
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">感受：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大人卡片 -->
+  <div class="adult-card">
+    <div class="adult-card-label">📖 大人专区 · 历史彩蛋</div>
+    <div class="adult-card-title">圜丘坛全用9的倍数，为什么？</div>
+    <div class="adult-card-body">
+      圜丘坛的每一层：第一层地砖<strong>9块</strong>，第二圈<strong>18块</strong>，第三圈<strong>27块</strong>……每圈都是9的倍数，一直到<strong>81块</strong>（9×9）。台阶每面<strong>9级</strong>。栏板：上层<strong>72块</strong>（9×8），中层<strong>108块</strong>（9×12），下层<strong>180块</strong>（9×20）。古人认为9是最大的阳数，是天的数字。皇帝自称"天子"，所以他祭天的台子必须全是9——这是一种数字宇宙观，渗透在整座建筑里。
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== 第4天 ==================== -->
+<div class="print-page page-break">
+<div class="day-header day4">
+  <div class="day-color-bar"></div>
+  <div class="day-header-content">
+    <div class="day-num">4</div>
+    <div class="day-title-block">
+      <div class="day-badge">⛵ DAY 4</div>
+      <div class="day-title">颐和园·皇帝的花园</div>
+      <div class="day-sub">地铁4号线（蓝色） → 北宫门站 → 返程</div>
+    </div>
+  </div>
+</div>
+
+<div class="route-bar">
+  <div class="route-station">
+    <div class="station-dot" style="background:#283593">4</div>
+    <div class="station-name">地铁4号线（蓝色）</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#283593">⛵</div>
+    <div class="station-name">北宫门站</div>
+  </div>
+  <div class="route-arrow">→</div>
+  <div class="route-station">
+    <div class="station-dot" style="background:#c62828">🚄</div>
+    <div class="station-name">回家！</div>
+  </div>
+</div>
+
+<div class="tasks-area">
+  <div class="tasks-title">🎯 今天的任务（皇帝的超大后花园！）</div>
+
+  <!-- 任务1 -->
+  <div class="task-card">
+    <div class="task-card-header theme-blue">
+      <div class="task-icon">🚇</div>
+      <div>
+        <div class="task-location">地铁4号线上</div>
+        <div class="task-location-sub">任务一：颜色大比拼</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        4号线是<span class="highlight">蓝色</span>的！<br>
+        你这4天坐的地铁都是什么颜色？<br>
+        在下面画出来！
+      </div>
+      <div class="task-hint">
+        🎨 复习一下：<br>
+        <strong>1号线</strong> = 红色 🔴<br>
+        <strong>2号线</strong> = 绿色 🟢<br>
+        <strong>5号线</strong> = 紫色 🟣<br>
+        <strong>4号线</strong> = 蓝色 🔵
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">最喜欢：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">号线</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务2 -->
+  <div class="task-card">
+    <div class="task-card-header theme-indigo">
+      <div class="task-icon">🌉</div>
+      <div>
+        <div class="task-location">十七孔桥</div>
+        <div class="task-location-sub">任务二：数桥洞</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        颐和园有一座超长的桥！<br>
+        叫<span class="highlight">十七孔桥</span>，<br>
+        名字里有答案：桥上有几个洞？
+      </div>
+      <div class="task-hint">
+        💡 秘密：17是<strong>奇数</strong>！<br>
+        又是9+8=17，从中间数到两边都是9——<br>
+        9又出现了！古人太爱9了！<br>
+        每年冬至，太阳光会穿过所有洞，<br>
+        照亮桥洞里的铜牛——你来的对吗？
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">桥有：</div>
+        <div class="task-answer-line"></div>
+        <div class="task-answer-label">个洞</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务3 -->
+  <div class="task-card">
+    <div class="task-card-header theme-teal" style="background:linear-gradient(135deg,#00796b,#004d40)">
+      <div class="task-icon">🐂</div>
+      <div>
+        <div class="task-location">昆明湖边</div>
+        <div class="task-location-sub">任务三：找铜牛</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        湖边有一头<span class="highlight">铜牛</span>！<br>
+        找到它，看看它的尾巴——<br>
+        它的尾巴是完整的吗？
+      </div>
+      <div class="task-hint">
+        💡 传说：铜牛的尾巴断了！<br>
+        为什么？因为古代有人偷铜，<br>
+        把尾巴凿下来带走了！<br>
+        现在的尾巴是后来<strong>补上去</strong>的，<br>
+        仔细看，颜色不一样！
+      </div>
+      <div class="task-answer-box">
+        <div class="task-answer-label">我发现：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务4：返程 -->
+  <div class="task-card">
+    <div class="task-card-header theme-red" style="background:linear-gradient(135deg,#e53935,#b71c1c)">
+      <div class="task-icon">🚄</div>
+      <div>
+        <div class="task-location">返程火车上</div>
+        <div class="task-location-sub">任务四：最终总结</div>
+      </div>
+      <div class="task-stamp-box">完成<br>盖章</div>
+    </div>
+    <div class="task-card-body">
+      <div class="task-mission-label">🎯 你的任务</div>
+      <div class="task-mission-text">
+        回家的火车上，<br>
+        告诉爸爸妈妈：<br>
+        <span class="highlight">这次北京之行，最惊喜的发现是什么？</span>
+      </div>
+      <div class="task-hint">
+        💡 把它写（或画）在下面，<br>
+        回家后可以讲给爷爷奶奶、小朋友听！
+      </div>
+      <div class="task-answer-box" style="min-height:80px;align-items:flex-start;padding-top:12px">
+        <div class="task-answer-label">我发现：</div>
+        <div class="task-answer-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大人卡片 -->
+  <div class="adult-card">
+    <div class="adult-card-label">📖 大人专区 · 历史彩蛋</div>
+    <div class="adult-card-title">乾隆造塔，推倒重来的故事</div>
+    <div class="adult-card-body">
+      颐和园佛香阁原来是乾隆为母亲建的<strong>9层塔</strong>，学杭州六和塔的样式。建到第8层时，乾隆突然不满意了，下令<strong>全部拆掉</strong>，改建成现在这个八角三层的佛香阁。光这一拆一建，就花了200多万两白银。这个故事完美诠释了"甲方改需求"——只不过这个甲方是皇帝，没有人敢说不。
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== 集章总结页 ==================== -->
+<div class="print-page page-break">
+<div class="section-divider"></div>
+<div class="stamps-page">
+  <div class="stamps-title">🏆 任务完成纪念册</div>
+  <div class="stamps-sub">把你的印章/贴纸/画的星星放在这里！</div>
+
+  <div class="stamps-grid">
+    <div class="stamp-slot"><div class="stamp-emoji">🚄</div><div class="stamp-label">抵达<br>北京</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🏛️</div><div class="stamp-label">天安门<br>广场</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🚇</div><div class="stamp-label">数站<br>高手</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🏰</div><div class="stamp-label">故宫<br>探险</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🦁</div><div class="stamp-label">找到<br>铜狮子</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🐉</div><div class="stamp-label">数到<br>小动物</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🔊</div><div class="stamp-label">回音壁<br>大发现</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🔢</div><div class="stamp-label">9的<br>秘密</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">⛵</div><div class="stamp-label">颐和园<br>大桥</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🐂</div><div class="stamp-label">找到<br>铜牛</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🚇</div><div class="stamp-label">地铁<br>颜色王</div></div>
+    <div class="stamp-slot"><div class="stamp-emoji">🎯</div><div class="stamp-label">全部<br>完成！</div></div>
+  </div>
+
+  <div class="final-message">
+    <div class="big-emoji">🏅</div>
+    <p>
+      恭喜你完成了<strong>北京地铁大冒险</strong>！<br><br>
+      你坐了 <strong>4条地铁线</strong>，参观了 <strong>4个地方</strong>，<br>
+      发现了 <strong>好多秘密</strong>！<br><br>
+      你是真正的<strong>小小站长</strong> 🚇<br>
+      也是最棒的<strong>北京历史小侦探</strong> 🔍<br><br>
+      <strong>下次你想去哪里探险？</strong>
+    </p>
+  </div>
+</div>
+
+<!-- AI说明 -->
+<div style="background:#f5f5f5;padding:20px 28px;border-top:1px solid #e0e0e0">
+  <div style="font-size:11px;color:#9e9e9e;line-height:2;letter-spacing:1px">
+    📱 <strong style="color:#616161">AI旅行助手提示</strong>：路上遇到任何不懂的问题，<br>
+    可以打开手机问AI（比如：故宫为什么有9999间房？）<br>
+    AI会马上给你答案，让好奇心变成知识！
+  </div>
+</div>
+</div>
+
+</body>
+</html>
